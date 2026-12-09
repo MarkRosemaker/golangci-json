@@ -2,9 +2,11 @@ package golangcijson_test
 
 import (
 	"bytes"
+	"errors"
 	"fmt"
 	"io"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -269,7 +271,7 @@ func TestRoundTripEachZeroField(t *testing.T) {
 			continue // the whole block is omitted: see TestZeroSettingsStructOmitsTheWholeBlock
 		}
 
-		t.Run(fmt.Sprint(skip), func(t *testing.T) {
+		t.Run(strconv.Itoa(skip), func(t *testing.T) {
 			b, err := golangcijson.Marshal(cfg)
 			if err != nil {
 				t.Fatal(err)
@@ -374,7 +376,7 @@ func TestMarshalWriteMatchesMarshal(t *testing.T) {
 
 type failingWriter struct{}
 
-func (failingWriter) Write([]byte) (int, error) { return 0, fmt.Errorf("disk full") }
+func (failingWriter) Write([]byte) (int, error) { return 0, errors.New("disk full") }
 
 func TestMarshalWriteReportsWriterError(t *testing.T) {
 	err := golangcijson.MarshalWrite(failingWriter{}, config.Config{Version: "2"})
