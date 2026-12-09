@@ -3,7 +3,7 @@ module github.com/MarkRosemaker/golangci-json
 go 1.27.0
 
 require (
-	github.com/golangci/golangci-lint/v2 v2.15.0
+	github.com/golangci/golangci-lint/v2 v2.16.0
 	github.com/spf13/viper v1.21.0
 )
 
@@ -27,6 +27,6 @@ require (
 	github.com/subosito/gotenv v1.6.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
 	golang.org/x/mod v0.43.0 // indirect
-	golang.org/x/sys v0.50.0 // indirect
+	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
 )
