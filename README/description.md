@@ -1,9 +1,13 @@
-Marshal [golangci-lint v2](https://golangci-lint.run)'s `config.Config` to JSON.
+`golangci-json` writes a [golangci-lint v2](https://golangci-lint.run) configuration built in Go, its `config.Config`,
+as the config file golangci-lint reads.
+
+It is for a program that generates such a file or runs golangci-lint with settings of its own, as
+[devtool](https://github.com/MarkRosemaker/devtool) does: golangci-lint can read its `config.Config` from a file, but
+offers nothing to write one.
 
 ```go
 import (
 	"log"
-
 	"os"
 
 	golangcijson "github.com/MarkRosemaker/golangci-json"
