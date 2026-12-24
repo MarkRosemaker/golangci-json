@@ -12,7 +12,7 @@ import (
 // defaults to true in golangci-lint (see defaultLintersSettings in the
 // vendored source), so an explicit false must be written, not treated as
 // "unset" the way an ordinary zero value would be. Every other field of
-// UseTestingSettings is set too, matching how internal/lintgen actually
+// UseTestingSettings is set too, matching how devtool's internal/lintgen actually
 // constructs such a literal — a field left off is not "keep its default", it
 // is Go zero, so a caller wanting a true-default field to stay true always
 // has to say so.
@@ -76,7 +76,7 @@ func TestZeroSettingsStructOmitsTheWholeBlock(t *testing.T) {
 	}
 }
 
-// TestMarshalRealisticConfig pins down the exact YAML this repo's generator
+// TestMarshalRealisticConfig pins down the exact JSON devtool's generator
 // (internal/lintgen) depends on not shifting silently.
 func TestMarshalRealisticConfig(t *testing.T) {
 	cfg := config.Config{
